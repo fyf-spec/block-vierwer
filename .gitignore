@@ -1,0 +1,6 @@
+out/
+node_modules/
+.vscode-test/
+*.vsix
+webview-ui/node_modules/
+webview-ui/dist/

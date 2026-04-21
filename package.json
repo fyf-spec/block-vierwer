@@ -1,0 +1,86 @@
+{
+  "name": "block-viewer",
+  "displayName": "Block Viewer",
+  "description": "Interactive visual editor for LLM block architectures — visualize, drag, and modify Transformer blocks directly from your code.",
+  "version": "0.1.0",
+  "publisher": "block-viewer",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "LLM",
+    "transformer",
+    "block",
+    "neural network",
+    "visualization",
+    "deep learning",
+    "PyTorch"
+  ],
+  "activationEvents": [
+    "onCommand:blockViewer.openPanel",
+    "onCommand:blockViewer.parseCurrentFile",
+    "onCommand:blockViewer.refreshBlocks",
+    "onLanguage:python"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "blockViewer.openPanel",
+        "title": "Block Viewer: Open Block Viewer Panel",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "blockViewer.parseCurrentFile",
+        "title": "Block Viewer: Parse Current File for Blocks"
+      },
+      {
+        "command": "blockViewer.refreshBlocks",
+        "title": "Block Viewer: Refresh Block View"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceLangId == python",
+          "command": "blockViewer.openPanel",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "blockViewer.openPanel",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorTextFocus && resourceLangId == python"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build:all",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run && npm --prefix webview-ui run test",
+    "test:smoke": "npm run compile && node ./out/test/runTest.js",
+    "build:webview": "cd webview-ui && npm run build",
+    "build:all": "npm run build:webview && npm run compile",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.8",
+    "typescript": "^5.3.3",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "tree-sitter-wasms": "^0.1.12",
+    "web-tree-sitter": "^0.25.8"
+  }
+}
